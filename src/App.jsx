@@ -3,6 +3,7 @@ import Header from "./competition/header";
 // Import both cleanly from your project's components/ui alias using forward slashes
 import { TextFlippingBoard } from "@/components/ui/text-flipping-board";
 import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";
+import Contact from "./competition/contact";
 
 export default function CustomBoard() {
   return (
@@ -36,6 +37,10 @@ export default function CustomBoard() {
           className="w-full"
         />
       </div>
+      <div className="absolute  w-full z-20 text-white p-6">
+        <Contact />
+      </div>
+
     </main>
   );
 }

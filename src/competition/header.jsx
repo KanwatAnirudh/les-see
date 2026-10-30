@@ -2,11 +2,16 @@ import React from 'react'
 
 const header = () => {
   return (
-    <main>
-    <div>@Code by Anirudh  </div>
-    <div>About</div>
-    <div>Contact</div>
-  </main>)
+    <main className='flex  '>
+
+      <div className="flex  justify-start">@Code by Anirudh </div>
+      <div className="flex justify-end-safe ">
+        <div>Work</div>
+        <div>About</div>
+        <div>Contact</div>
+      </div>
+    </main>
+  )
 }
 
 export default header

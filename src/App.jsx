@@ -4,11 +4,13 @@ import Home from "./competition/home";
 import Work from "./competition/work";
 import About from "./competition/about";
 import Contact from "./competition/contact";
+import LoadingScreen from "@/components/ui/loading-screen";
 import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";
 import { motion, AnimatePresence } from "motion/react";
 
 export default function CustomBoard() {
   const [activeTab, setActiveTab] = useState("home");
+  const [isLoading, setIsLoading] = useState(true);
 
   // Sync with URL hash for navigation flow (e.g. #work, #about, #contact, #home)
   useEffect(() => {
@@ -32,6 +34,11 @@ export default function CustomBoard() {
 
   return (
     <div className="relative w-full min-h-screen bg-[#0b0b0d] text-white selection:bg-[#ff6a2b] selection:text-white overflow-x-hidden font-sans">
+      {/* High-Tech Animated Loading Screen */}
+      <AnimatePresence mode="wait">
+        {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      </AnimatePresence>
+
       {/* 3D Isometric Interactive Cubes - Global background for entire page in seamless blend */}
       <div className="fixed inset-0 z-0 pointer-events-auto">
         <BackgroundCubesGrid

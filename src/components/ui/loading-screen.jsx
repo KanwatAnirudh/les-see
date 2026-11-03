@@ -11,7 +11,7 @@ export function LoadingScreen({ onComplete }) {
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime;
       const progressFraction = Math.min(elapsed / duration, 1);
-      
+
       // Easing curve for realistic loading acceleration & settle
       const easedProgress = Math.floor(
         (1 - Math.pow(1 - progressFraction, 2.2)) * 100
@@ -69,7 +69,7 @@ export function LoadingScreen({ onComplete }) {
 
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          <span className="text-zinc-300">ONLINE</span>
+          <span className="text-zinc-300"></span>
         </div>
       </div>
 
@@ -107,9 +107,9 @@ export function LoadingScreen({ onComplete }) {
           <span>BHAGWAN PARSHURAM INSTITUTE OF TECHNOLOGY</span>
         </div>
         <div className="flex items-center gap-4">
-          <span className="text-zinc-400">SMART INDIA HACKATHON FINALIST</span>
+
           <span className="text-zinc-600">•</span>
-          <span className="text-zinc-400">JAIPUR / DELHI</span>
+
         </div>
       </div>
     </motion.div>

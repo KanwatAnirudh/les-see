@@ -91,7 +91,7 @@ const Contact = () => {
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
-                placeholder="John Doe *"
+                placeholder="Name *"
                 className="w-full bg-transparent text-xl md:text-2xl text-white placeholder-zinc-600 focus:outline-none"
               />
             </div>
@@ -113,7 +113,7 @@ const Contact = () => {
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                placeholder="john@example.com *"
+                placeholder="ani@example.com *"
                 className="w-full bg-transparent text-xl md:text-2xl text-white placeholder-zinc-600 focus:outline-none"
               />
             </div>
@@ -153,11 +153,10 @@ const Contact = () => {
                       key={service}
                       type="button"
                       onClick={() => handleServiceToggle(service)}
-                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
-                        isSelected
-                          ? "bg-[#ff6a2b] text-white border-[#ff6a2b] shadow-[0_0_20px_rgba(255,106,43,0.35)]"
-                          : "bg-white/5 text-zinc-300 border-white/10 hover:border-white/20 hover:bg-white/10"
-                      }`}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${isSelected
+                        ? "bg-[#ff6a2b] text-white border-[#ff6a2b] shadow-[0_0_20px_rgba(255,106,43,0.35)]"
+                        : "bg-white/5 text-zinc-300 border-white/10 hover:border-white/20 hover:bg-white/10"
+                        }`}
                     >
                       {service}
                     </button>

@@ -153,7 +153,7 @@ const About = ({ onNavigateContact }) => {
               </div>
               <div className="flex justify-between items-center text-zinc-300">
                 <span className="text-zinc-500">Current Standing</span>
-                <span>2nd Year, 4th Semester</span>
+                <span>3rd Year, 5th Semester</span>
               </div>
               <div className="flex justify-between items-center text-zinc-300">
                 <span className="text-zinc-500">Expected Graduation</span>

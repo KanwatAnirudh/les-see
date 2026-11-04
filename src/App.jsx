@@ -75,7 +75,7 @@ export default function CustomBoard() {
               transition={{ duration: 0.35 }}
               className="relative w-full"
             >
-              <Home onNavigate={handleTabChange} />
+              <Home onNavigate={handleTabChange} isLoading={isLoading} />
             </motion.div>
           )}
 

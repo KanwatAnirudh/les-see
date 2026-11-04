@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Mail, Phone, ArrowUpRight, Copy, Check, Send } from "lucide-react";
+import { Mail, ArrowUpRight, Copy, Check, Send } from "lucide-react";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -245,22 +245,10 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Phone */}
-              <div>
-                <p className="text-xs text-zinc-400 uppercase font-mono mb-1">Phone</p>
-                <a
-                  href="tel:+918233881373"
-                  className="inline-flex items-center gap-2 text-lg md:text-xl text-white hover:text-[#ff6a2b] transition-colors"
-                >
-                  <Phone className="w-4 h-4 text-[#ff6a2b]" />
-                  <span>+91 8233881373</span>
-                </a>
-              </div>
-
               {/* Location */}
               <div>
                 <p className="text-xs text-zinc-400 uppercase font-mono mb-1">Location</p>
-                <p className="text-zinc-300">India • Available Worldwide (UTC+5:30)</p>
+                <p className="text-zinc-200">India</p>
               </div>
             </div>
           </div>

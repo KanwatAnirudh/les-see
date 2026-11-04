@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { TextFlippingBoard } from "@/components/ui/text-flipping-board";
 import Magnetic from "@/components/ui/magnetic";
 import {
@@ -13,7 +13,21 @@ import {
   Code2,
 } from "lucide-react";
 
-const Home = ({ onNavigate }) => {
+const Home = ({ onNavigate, isLoading = false }) => {
+  const [boardText, setBoardText] = useState(
+    isLoading ? "" : "WELCOME\nAAPKA SWAGAT HAI"
+  );
+
+  useEffect(() => {
+    if (!isLoading) {
+      // Delay slightly so the curtain lifts and user sees the board actively flipping in real time
+      const timer = setTimeout(() => {
+        setBoardText("WELCOME\nAAPKA SWAGAT HAI");
+      }, 250);
+      return () => clearTimeout(timer);
+    }
+  }, [isLoading]);
+
   const scrollToOverview = () => {
     const el = document.getElementById("home-overview");
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -27,6 +41,8 @@ const Home = ({ onNavigate }) => {
       subtitle: "Patient-Centric Healthcare Information Management Platform",
       status: "Working Prototype",
       year: "2026",
+      githubUrl: "https://github.com/KanwatAnirudh/AESIX",
+      liveUrl: null,
       summary:
         "Centralized healthcare platform featuring AI-assisted case taking using the Socrates framework, OCR medical record extraction, and clinical terminology mapping across NAMASTE/AYUSH and ICD-11 standards.",
       techs: ["React.js", "Node.js", "Express.js", "MongoDB", "OCR", "Gemini AI"],
@@ -39,6 +55,8 @@ const Home = ({ onNavigate }) => {
       subtitle: "Volunteer Coordination & Social Initiative Platform",
       status: "Completed Prototype",
       year: "2025 - 2026",
+      githubUrl: "https://github.com/KanwatAnirudh/weaver",
+      liveUrl: "https://weaver-black.vercel.app/",
       summary:
         "A volunteer management platform enabling NGOs to broadcast tasks, automate skill-based volunteer assignments, and detect duplicate community initiatives for optimized resource sharing.",
       techs: ["React (Vite)", "Node.js", "MongoDB Atlas", "Tailwind CSS", "Gemini AI"],
@@ -71,8 +89,8 @@ const Home = ({ onNavigate }) => {
         {/* Text Flipping Board */}
         <div className="relative z-10 flex w-full max-w-4xl items-center justify-center p-4">
           <TextFlippingBoard
-            text={"WELCOME\nAAPKA SWAGAT HAI !"}
-            duration={1.2}
+            text={boardText}
+            duration={3.5}
             sound={false}
             className="w-full"
           />
@@ -294,14 +312,38 @@ const Home = ({ onNavigate }) => {
                     ))}
                   </div>
 
-                  <div className="pt-6 mt-4 flex items-center justify-between">
-                    <span className="text-xs font-mono text-zinc-400">
-                      Role: {project.role}
-                    </span>
+                  <div className="pt-6 mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/5">
+                    <div className="flex items-center gap-3">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#ff6a2b] hover:bg-[#ff7a38] text-white font-mono text-xs font-medium shadow-[0_0_15px_rgba(255,106,43,0.3)] transition-all"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#ff6a2b]/15 border border-white/10 hover:border-[#ff6a2b]/60 text-zinc-300 hover:text-white font-mono text-xs transition-all"
+                        >
+                          <span>GitHub</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+
                     <button
                       type="button"
                       onClick={() => onNavigate("work")}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[#ff783e] hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-[#ff783e] hover:text-white transition-colors ml-auto"
                     >
                       <span>Explore details</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -388,13 +430,6 @@ const Home = ({ onNavigate }) => {
               className="hover:text-[#ff783e] transition-colors"
             >
               kanwatanirudh@gmail.com
-            </a>
-            <span className="w-1 h-1 rounded-full bg-zinc-600" />
-            <a
-              href="tel:+918233881373"
-              className="hover:text-[#ff783e] transition-colors"
-            >
-              +91 8233881373
             </a>
             <span className="w-1 h-1 rounded-full bg-zinc-600" />
             <a

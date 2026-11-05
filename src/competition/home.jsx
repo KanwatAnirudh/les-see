@@ -73,7 +73,7 @@ const Home = ({ onNavigate, isLoading = false }) => {
     {
       icon: GraduationCap,
       title: "B.Tech CSE @ BPIT",
-      detail: "Bhagwan Parshuram Institute of Technology • 2nd Year, Class of 2028.",
+      detail: "Bhagwan Parshuram Institute of Technology • 3rd Year, Class of 2028.",
     },
     {
       icon: Code2,
@@ -193,7 +193,7 @@ const Home = ({ onNavigate, isLoading = false }) => {
                   Education & Status
                 </p>
                 <p className="text-white font-medium text-base">
-                  B.Tech CSE • 2nd Year (4th Sem)
+                  B.Tech CSE • 3rd Year (5th Sem)
                 </p>
                 <p className="text-xs text-zinc-400 font-mono mt-0.5">
                   Bhagwan Parshuram Institute of Technology
